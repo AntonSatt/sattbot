@@ -178,13 +178,21 @@ sattbot/
 ├── cogs/               # Command groups
 ├── views/              # UI components (wizard, confirm dialogs)
 ├── utils/              # HTTP helpers, formatting
-└── migrations/         # SQL schema files
+├── migrations/         # SQL schema files
+└── tests/              # Smoke test for the finished image
 ```
+
+## Tests
+
+```bash
+docker build -t sattbot .
+docker run --rm --interactive --network none sattbot python - < tests/smoke_test.py
+```
+
+The smoke test starts the bot, loads every extension, builds every slash command, saves and reads settings across a restart and fetches a feed. It runs without a token and without a network, so it never reaches Discord.
+
+GitHub Actions does the same for every pull request. A push to `main` also publishes the tested ARM64 image, `ghcr.io/antonsatt/sattbot`, with the commit as its tag.
 
 ## Requirements
 
-- Python 3.11+
-- discord.py 2.3+
-- aiosqlite
-- aiohttp
-- python-dotenv
+Python 3.11+. The packages and their exact versions are in `requirements.txt`, and the Python version of the Docker image is in `Dockerfile`.
