@@ -1,0 +1,5 @@
+# How ripen rolls this out, and what its AI needs to know.
+[rollout]
+	with = app sattbot
+[about]
+	text = "En Discord-bot med SQLite på en volym som finns kvar när containern byts. Öppnar inga portar."
